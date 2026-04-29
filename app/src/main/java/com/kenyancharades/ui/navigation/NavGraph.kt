@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.kenyancharades.ui.screens.HomeScreen
+import com.kenyancharades.ui.screens.MatchDashboardScreen
 import com.kenyancharades.ui.screens.TeamSetupScreen
 
 sealed class Screen(val route: String) {
@@ -23,6 +24,9 @@ fun NavGraph(navController: NavHostController) {
         }
         composable(Screen.TeamSetup.route) {
             TeamSetupScreen(navController)
+        }
+        composable(Screen.MatchDashboard.route) {
+            MatchDashboardScreen(navController)
         }
     }
 }
