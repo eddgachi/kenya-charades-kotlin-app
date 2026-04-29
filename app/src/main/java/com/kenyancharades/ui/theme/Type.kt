@@ -1,34 +1,39 @@
 package com.kenyancharades.ui.theme
 
+import com.kenyancharades.R
+
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Set of Material typography styles to start with
-val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
+import androidx.compose.ui.graphics.Color
+
+val Bungee = FontFamily(Font(R.font.bungee_regular))
+val DmSans = FontFamily(Font(R.font.dmsans_regular))
+
+val KenyanCharadesTypography = Typography(
+    displayLarge = TextStyle(
+        fontFamily = Bungee,
+        fontSize = 36.sp,
+        letterSpacing = 0.01.sp,
+        color = Color.White
     ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
+    titleLarge = TextStyle(
+        fontFamily = Bungee,
+        fontSize = 22.sp,
+        color = Color.White
+    ),
+    bodyLarge = TextStyle(
+        fontFamily = DmSans,
+        fontSize = 17.sp,
+        fontWeight = FontWeight.Bold
+    ),
+    bodyMedium = TextStyle(
+        fontFamily = DmSans,
+        fontSize = 14.sp,
+        color = Color.LightGray
     )
-    */
 )
