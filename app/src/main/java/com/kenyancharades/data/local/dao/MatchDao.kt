@@ -20,4 +20,10 @@ interface MatchDao {
 
     @Query("SELECT * FROM round_records WHERE matchId = :matchId")
     suspend fun getRoundsForMatch(matchId: String): List<RoundEntity>
+
+    @Query("UPDATE matches SET endTime = :endTime, winningTeam = :winningTeam WHERE matchId = :matchId")
+    suspend fun updateMatchEnd(matchId: String, endTime: Long, winningTeam: String)
+
+    @Query("UPDATE matches SET teamsJson = :teamsJson WHERE matchId = :matchId")
+    suspend fun updateMatchTeams(matchId: String, teamsJson: String)
 }

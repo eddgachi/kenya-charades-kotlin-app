@@ -1,17 +1,14 @@
 package com.kenyancharades.utils
 
-import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import kotlin.math.abs
-import kotlin.math.atan2
 
 sealed class TiltGesture {
     object Up : TiltGesture()
@@ -22,15 +19,14 @@ sealed class TiltGesture {
     data class NearHitCombo(val direction: TiltGesture) : TiltGesture() // Up then Down fast
 }
 
-class TiltDetector(
-    private val context: Context,
-    private val coroutineScope: CoroutineScope
+class TiltDetector constructor(
+    private val sensorManager: SensorManager
 ) : SensorEventListener {
 
-    private val sensorManager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
     private var rotationVectorSensor: Sensor? = null
+    private var coroutineScope: CoroutineScope? = null
 
-    private val _gestureEvents = MutableSharedFlow<TiltGesture>()
+    private val _gestureEvents = MutableSharedFlow<TiltGesture>(extraBufferCapacity = 10)
     val gestureEvents: SharedFlow<TiltGesture> = _gestureEvents
 
     // Calibration state
@@ -39,14 +35,15 @@ class TiltDetector(
     private var isCalibrated = false
 
     // Gesture detection parameters
-    private var thresholdDegrees = 22f  // default, will be read from DataStore later
+    private var thresholdDegrees = 22f
     private var debounceMs = 400L
     private var lastGestureTime = 0L
     private var lastGesture: TiltGesture = TiltGesture.Neutral
     private var canTrigger = true
 
-    // For Near-Hit combo (Up then Down within 300ms)
-    private var pendingUpTime = 0L
+    fun setScope(scope: CoroutineScope) {
+        coroutineScope = scope
+    }
 
     fun startListening() {
         rotationVectorSensor = sensorManager.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR)
@@ -128,7 +125,7 @@ class TiltDetector(
                     } else {
                         it
                     }
-                    coroutineScope.launch {
+                    coroutineScope?.launch {
                         _gestureEvents.emit(finalGesture)
                     }
                     canTrigger = false

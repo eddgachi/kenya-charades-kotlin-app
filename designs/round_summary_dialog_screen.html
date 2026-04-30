@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Round Summary Dialog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Epilogue:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e2e3e1",
+                        "secondary-fixed": "#9df6b9",
+                        "secondary-container": "#006a3b",
+                        "surface-container": "#1e201f",
+                        "on-error": "#690005",
+                        "surface": "#121413",
+                        "on-primary-container": "#ffcbc3",
+                        "tertiary-container": "#825400",
+                        "surface-container-highest": "#333534",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#ffdad4",
+                        "surface-variant": "#333534",
+                        "surface-dim": "#121413",
+                        "primary-container": "#bf0000",
+                        "tertiary": "#ffb955",
+                        "secondary-fixed-dim": "#81d99f",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#81d99f",
+                        "primary": "#ffb4a8",
+                        "background": "#121413",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-container-low": "#1a1c1b",
+                        "surface-container-high": "#282a29",
+                        "surface-tint": "#ffb4a8",
+                        "outline": "#ad8882",
+                        "surface-container-lowest": "#0c0f0e",
+                        "on-secondary": "#00391d",
+                        "inverse-primary": "#c00201",
+                        "inverse-on-surface": "#2f3130",
+                        "on-secondary-container": "#8fe7ac",
+                        "tertiary-fixed": "#ffddb4",
+                        "on-tertiary-container": "#ffcf92",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "inverse-surface": "#e2e3e1",
+                        "on-secondary-fixed-variant": "#00522d",
+                        "surface-bright": "#383a38",
+                        "on-tertiary": "#452b00",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#e7bdb6",
+                        "on-primary-fixed": "#410000",
+                        "on-surface": "#e2e3e1",
+                        "on-secondary-fixed": "#00210f",
+                        "outline-variant": "#5d3f3b",
+                        "on-primary": "#690000",
+                        "on-primary-fixed-variant": "#930000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "0.5rem",
+                        "gutter": "1rem",
+                        "xs": "0.25rem",
+                        "lg": "1.5rem",
+                        "md": "1rem",
+                        "xl": "2.5rem",
+                        "safe-area": "1.25rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "mono-score": ["Space Grotesk"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Epilogue"],
+                        "headline-lg": ["Epilogue"],
+                        "word-display": ["Epilogue"],
+                        "mono-timer": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "mono-score": ["20px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "word-display": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "mono-timer": ["48px", { "lineHeight": "48px", "fontWeight": "700" }],
+                        "label-caps": ["14px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-gutter">
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 flex items-center justify-center p-gutter">
+<!-- Modal Card -->
+<div class="bg-surface-container w-full max-w-sm rounded-xl border border-outline-variant shadow-lg flex flex-col overflow-hidden relative">
+<!-- Header -->
+<div class="p-lg bg-surface-container-high border-b border-surface-container-highest flex justify-between items-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-container/5"></div>
+<div class="relative z-10 flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps text-secondary uppercase">TIME'S UP!</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">ROUND OVER</h2>
+</div>
+<span class="material-symbols-outlined text-[48px] text-tertiary relative z-10" style="font-variation-settings: 'FILL' 1;">timer</span>
+</div>
+<!-- Content Area -->
+<div class="p-lg flex flex-col gap-xl">
+<!-- Main Score Focus -->
+<div class="flex flex-col items-center justify-center gap-sm">
+<div class="font-mono-timer text-mono-timer text-primary flex items-baseline">
+                        +7
+                    </div>
+<p class="font-body-md text-body-md text-on-surface-variant">Total Round Points</p>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-2 gap-md">
+<!-- Correct -->
+<div class="bg-surface-container-low rounded-lg p-md flex flex-col items-center justify-center gap-xs border border-outline-variant/30 relative overflow-hidden">
+<div class="absolute inset-x-0 bottom-0 h-1 bg-secondary"></div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-mono-score text-mono-score text-on-surface">7</span>
+<span class="font-label-caps text-[10px] tracking-wider text-on-surface-variant uppercase">Correct</span>
+</div>
+<!-- Wrong -->
+<div class="bg-surface-container-low rounded-lg p-md flex flex-col items-center justify-center gap-xs border border-outline-variant/30 relative overflow-hidden">
+<div class="absolute inset-x-0 bottom-0 h-1 bg-error"></div>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<span class="font-mono-score text-mono-score text-on-surface">2</span>
+<span class="font-label-caps text-[10px] tracking-wider text-on-surface-variant uppercase">Wrong</span>
+</div>
+<!-- Skipped -->
+<div class="bg-surface-container-low rounded-lg p-md flex flex-col items-center justify-center gap-xs border border-outline-variant/30 relative overflow-hidden">
+<div class="absolute inset-x-0 bottom-0 h-1 bg-tertiary"></div>
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">skip_next</span>
+<span class="font-mono-score text-mono-score text-on-surface">1</span>
+<span class="font-label-caps text-[10px] tracking-wider text-on-surface-variant uppercase">Skipped</span>
+</div>
+<!-- Streak -->
+<div class="bg-surface-container-low rounded-lg p-md flex flex-col items-center justify-center gap-xs border border-outline-variant/30 relative overflow-hidden">
+<div class="absolute inset-x-0 bottom-0 h-1 bg-primary"></div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-mono-score text-mono-score text-on-surface">4</span>
+<span class="font-label-caps text-[10px] tracking-wider text-on-surface-variant uppercase">Streak</span>
+</div>
+</div>
+<!-- Words Accordion (Visual Representation) -->
+<div class="border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="bg-surface-container-high p-md flex justify-between items-center cursor-pointer hover:bg-surface-bright transition-colors">
+<span class="font-label-caps text-label-caps text-on-surface uppercase">VIEW WORDS</span>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+<!-- Accordion Content (Collapsed by default, shown for design purposes here) -->
+<div class="bg-surface-container-low p-md flex flex-col gap-sm border-t border-outline-variant hidden">
+<div class="flex justify-between items-center border-b border-surface-container-highest pb-sm">
+<span class="font-body-md text-body-md text-on-surface">Nairobi</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex justify-between items-center border-b border-surface-container-highest pb-sm">
+<span class="font-body-md text-body-md text-on-surface">Matatu</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex justify-between items-center border-b border-surface-container-highest pb-sm opacity-50">
+<span class="font-body-md text-body-md text-on-surface strike-through line-through">Ugali</span>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</div>
+<div class="flex justify-between items-center opacity-50">
+<span class="font-body-md text-body-md text-on-surface">Sukuma Wiki</span>
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">skip_next</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-lg bg-surface-container-high border-t border-surface-container-highest">
+<button class="w-full bg-primary-container text-white font-label-caps text-label-caps py-md px-lg rounded-full uppercase tracking-widest hover:bg-primary-container/90 transition-colors shadow-md active:scale-95 flex items-center justify-center gap-sm">
+                    NEXT TEAM
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

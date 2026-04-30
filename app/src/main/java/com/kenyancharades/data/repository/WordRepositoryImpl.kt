@@ -8,6 +8,9 @@ import javax.inject.Inject
 
 interface WordRepository {
     suspend fun getRandomWords(category: String, difficulty: Difficulty, limit: Int): List<Word>
+    suspend fun getCustomWords(): List<Word>
+    suspend fun addCustomWord(text: String, category: String, difficulty: Difficulty, wordCount: Int): Long
+    suspend fun deleteCustomWord(wordId: Int)
     suspend fun recordWordOutcome(wordId: Int, wasCorrect: Boolean)
 }
 
@@ -20,6 +23,29 @@ class WordRepositoryImpl @Inject constructor(
         limit: Int
     ): List<Word> {
         return wordDao.getRandomWords(category, difficulty.name, limit).map { it.toDomain() }
+    }
+
+    override suspend fun getCustomWords(): List<Word> {
+        return wordDao.getCustomWords().map { it.toDomain() }
+    }
+
+    override suspend fun addCustomWord(text: String, category: String, difficulty: Difficulty, wordCount: Int): Long {
+        return wordDao.insert(
+            WordEntity(
+                text = text,
+                category = category,
+                pack = "CUSTOM",
+                difficulty = difficulty.name,
+                wordCount = wordCount,
+                isCustom = true,
+                timesPlayed = 0,
+                timesCorrect = 0
+            )
+        )
+    }
+
+    override suspend fun deleteCustomWord(wordId: Int) {
+        wordDao.deleteCustomWord(wordId)
     }
 
     override suspend fun recordWordOutcome(wordId: Int, wasCorrect: Boolean) {

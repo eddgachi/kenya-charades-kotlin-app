@@ -10,5 +10,6 @@ data class MatchEntity(
     val endTime: Long,
     val winningTeam: String,
     val gameMode: String,
-    val difficulty: String
+    val difficulty: String,
+    val teamsJson: String = ""  // JSON array of team names
 )

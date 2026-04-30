@@ -8,5 +8,6 @@ data class Match(
     val endTime: Long = 0,
     val winningTeam: String = "",
     val gameMode: String,     // "TARGET", "ROUNDS", "TIMED"
-    val difficulty: Difficulty
+    val difficulty: Difficulty,
+    val teams: List<String> = emptyList()  // team names for display
 )

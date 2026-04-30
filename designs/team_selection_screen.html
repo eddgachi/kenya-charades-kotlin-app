@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kenyan Charades - Difficulty Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#e2e3e1",
+                    "secondary-fixed": "#9df6b9",
+                    "secondary-container": "#006a3b",
+                    "surface-container": "#1e201f",
+                    "on-error": "#690005",
+                    "surface": "#121413",
+                    "on-primary-container": "#ffcbc3",
+                    "tertiary-container": "#825400",
+                    "surface-container-highest": "#333534",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#ffdad4",
+                    "surface-variant": "#333534",
+                    "surface-dim": "#121413",
+                    "primary-container": "#bf0000",
+                    "tertiary": "#ffb955",
+                    "secondary-fixed-dim": "#81d99f",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#81d99f",
+                    "primary": "#ffb4a8",
+                    "background": "#121413",
+                    "primary-fixed-dim": "#ffb4a8",
+                    "tertiary-fixed-dim": "#ffb955",
+                    "on-tertiary-fixed": "#291800",
+                    "surface-container-low": "#1a1c1b",
+                    "surface-container-high": "#282a29",
+                    "surface-tint": "#ffb4a8",
+                    "outline": "#ad8882",
+                    "surface-container-lowest": "#0c0f0e",
+                    "on-secondary": "#00391d",
+                    "inverse-primary": "#c00201",
+                    "inverse-on-surface": "#2f3130",
+                    "on-secondary-container": "#8fe7ac",
+                    "tertiary-fixed": "#ffddb4",
+                    "on-tertiary-container": "#ffcf92",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "inverse-surface": "#e2e3e1",
+                    "on-secondary-fixed-variant": "#00522d",
+                    "surface-bright": "#383a38",
+                    "on-tertiary": "#452b00",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#e7bdb6",
+                    "on-primary-fixed": "#410000",
+                    "on-surface": "#e2e3e1",
+                    "on-secondary-fixed": "#00210f",
+                    "outline-variant": "#5d3f3b",
+                    "on-primary": "#690000",
+                    "on-primary-fixed-variant": "#930000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "0.5rem",
+                    "gutter": "1rem",
+                    "xs": "0.25rem",
+                    "lg": "1.5rem",
+                    "md": "1rem",
+                    "xl": "2.5rem",
+                    "safe-area": "1.25rem"
+            },
+            "fontFamily": {
+                    "body-md": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "mono-score": [
+                            "Space Grotesk"
+                    ],
+                    "body-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-md": [
+                            "Epilogue"
+                    ],
+                    "headline-lg": [
+                            "Epilogue"
+                    ],
+                    "word-display": [
+                            "Epilogue"
+                    ],
+                    "mono-timer": [
+                            "Space Grotesk"
+                    ],
+                    "label-caps": [
+                            "Space Grotesk"
+                    ]
+            },
+            "fontSize": {
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "mono-score": [
+                            "20px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "word-display": [
+                            "72px",
+                            {
+                                    "lineHeight": "80px",
+                                    "letterSpacing": "-0.04em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "mono-timer": [
+                            "48px",
+                            {
+                                    "lineHeight": "48px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-caps": [
+                            "14px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#FAFAF8] text-surface-container-highest min-h-screen flex flex-col font-body-md text-body-md antialiased overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-[#111111] dark:bg-[#111111] docked full-width top-0 border-b border-[#1C1917] shadow-sm flex justify-between items-center w-full px-6 py-4 fixed z-50">
+<button class="text-white hover:opacity-80 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+<h1 class="text-[#BF0000] dark:text-[#BF0000] font-epilogue font-black tracking-tighter uppercase text-xl tracking-widest text-center flex-1">KENYAN CHARADES</h1>
+<button class="text-white hover:opacity-80 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col pt-[80px] pb-[80px] px-gutter w-full max-w-md mx-auto">
+<div class="py-lg text-center">
+<h2 class="font-headline-lg text-headline-lg text-[#111111] mb-2 uppercase">Select Difficulty</h2>
+<p class="font-body-md text-body-md text-surface-variant">Choose your challenge level</p>
+</div>
+<div class="flex flex-col gap-md">
+<!-- KIDS -->
+<button class="w-full text-left bg-secondary-fixed/10 border border-secondary-fixed/20 rounded-xl p-md flex items-center shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_12px_-2px_rgba(0,0,0,0.1)] active:scale-95 transition-all duration-200 group relative overflow-hidden">
+<div class="absolute right-[-10%] top-[-10%] text-secondary-fixed/20 z-0">
+<span class="material-symbols-outlined" data-weight="fill" style="font-size: 120px;">toys</span>
+</div>
+<div class="w-16 h-16 rounded-lg bg-secondary-fixed flex items-center justify-center shrink-0 shadow-sm z-10 mr-md">
+<span class="material-symbols-outlined text-[#00210f] text-3xl" data-weight="fill">child_care</span>
+</div>
+<div class="flex-1 z-10">
+<h3 class="font-label-caps text-label-caps text-[#00522d] mb-xs">KIDS</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-white/50 rounded text-xs font-mono-score text-[#00391d]">
+<span class="material-symbols-outlined text-[14px]">timer</span> 90s
+                        </span>
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-white/50 rounded text-xs font-body-md text-[#00391d]">
+<span class="material-symbols-outlined text-[14px]">school</span> Easy words
+                        </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#00522d] z-10 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<!-- FAMILY -->
+<button class="w-full text-left bg-tertiary-fixed/20 border border-tertiary-fixed/30 rounded-xl p-md flex items-center shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_12px_-2px_rgba(0,0,0,0.1)] active:scale-95 transition-all duration-200 group relative overflow-hidden">
+<div class="absolute right-[-10%] top-[-10%] text-tertiary-fixed/30 z-0">
+<span class="material-symbols-outlined" data-weight="fill" style="font-size: 120px;">family_restroom</span>
+</div>
+<div class="w-16 h-16 rounded-lg bg-tertiary flex items-center justify-center shrink-0 shadow-sm z-10 mr-md">
+<span class="material-symbols-outlined text-[#291800] text-3xl" data-weight="fill">home</span>
+</div>
+<div class="flex-1 z-10">
+<h3 class="font-label-caps text-label-caps text-[#633f00] mb-xs">FAMILY</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-white/50 rounded text-xs font-mono-score text-[#452b00]">
+<span class="material-symbols-outlined text-[14px]">timer</span> 60s
+                        </span>
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-white/50 rounded text-xs font-body-md text-[#452b00]">
+<span class="material-symbols-outlined text-[14px]">book</span> Standard words
+                        </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#633f00] z-10 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<!-- PARTY -->
+<button class="w-full text-left bg-primary-container/10 border border-primary-container/20 rounded-xl p-md flex items-center shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_12px_-2px_rgba(0,0,0,0.1)] active:scale-95 transition-all duration-200 group relative overflow-hidden">
+<div class="absolute right-[-10%] top-[-10%] text-primary-container/10 z-0">
+<span class="material-symbols-outlined" data-weight="fill" style="font-size: 120px;">celebration</span>
+</div>
+<div class="w-16 h-16 rounded-lg bg-[#BF0000] flex items-center justify-center shrink-0 shadow-sm z-10 mr-md">
+<span class="material-symbols-outlined text-white text-3xl" data-weight="fill">directions_bus</span>
+</div>
+<div class="flex-1 z-10">
+<h3 class="font-label-caps text-label-caps text-[#BF0000] mb-xs">PARTY</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-white/50 rounded text-xs font-mono-score text-[#690000]">
+<span class="material-symbols-outlined text-[14px]">timer</span> 60s
+                        </span>
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-white/50 rounded text-xs font-body-md text-[#690000]">
+<span class="material-symbols-outlined text-[14px]">sports_martial_arts</span> Steal ON
+                        </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#BF0000] z-10 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<!-- SAVAGE -->
+<button class="w-full text-left bg-[#111111] border border-[#1C1917] rounded-xl p-md flex items-center shadow-[0_4px_6px_-1px_rgba(0,0,0,0.3)] hover:shadow-[0_8px_12px_-2px_rgba(0,0,0,0.4)] active:scale-95 transition-all duration-200 group relative overflow-hidden">
+<div class="absolute right-[-10%] top-[-10%] text-[#1C1917] z-0">
+<span class="material-symbols-outlined" data-weight="fill" style="font-size: 120px;">local_fire_department</span>
+</div>
+<div class="w-16 h-16 rounded-lg bg-[#1C1917] flex items-center justify-center shrink-0 shadow-sm z-10 mr-md border border-white/10">
+<span class="material-symbols-outlined text-white text-3xl" data-weight="fill">swords</span>
+</div>
+<div class="flex-1 z-10">
+<h3 class="font-label-caps text-label-caps text-white mb-xs">SAVAGE</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-white/10 rounded text-xs font-mono-score text-white/80">
+<span class="material-symbols-outlined text-[14px]">timer</span> 30s
+                        </span>
+<span class="inline-flex items-center gap-xs px-2 py-1 bg-white/10 rounded text-xs font-body-md text-[#BF0000]">
+<span class="material-symbols-outlined text-[14px]">warning</span> Penalty ON
+                        </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-white z-10 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-[#1C1917] dark:bg-[#1C1917] docked full-width bottom-0 rounded-t-lg border-t border-white/5 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.3)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe md:hidden">
+<!-- Play (Active) -->
+<a class="flex flex-col items-center justify-center text-[#BF0000] bg-[#BF0000]/10 rounded-xl px-3 py-1 hover:text-white transition-colors active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl mb-1" data-weight="fill">play_circle</span>
+<span class="font-epilogue text-[10px] font-bold uppercase tracking-widest">Play</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center text-gray-400 hover:text-white transition-colors active:scale-90 transition-all duration-200 px-3 py-1" href="#">
+<span class="material-symbols-outlined text-xl mb-1">history</span>
+<span class="font-epilogue text-[10px] font-bold uppercase tracking-widest">History</span>
+</a>
+<!-- Words -->
+<a class="flex flex-col items-center justify-center text-gray-400 hover:text-white transition-colors active:scale-90 transition-all duration-200 px-3 py-1" href="#">
+<span class="material-symbols-outlined text-xl mb-1">edit_note</span>
+<span class="font-epilogue text-[10px] font-bold uppercase tracking-widest">Words</span>
+</a>
+<!-- Setup -->
+<a class="flex flex-col items-center justify-center text-gray-400 hover:text-white transition-colors active:scale-90 transition-all duration-200 px-3 py-1" href="#">
+<span class="material-symbols-outlined text-xl mb-1">group_add</span>
+<span class="font-epilogue text-[10px] font-bold uppercase tracking-widest">Setup</span>
+</a>
+</nav>
+</body></html>

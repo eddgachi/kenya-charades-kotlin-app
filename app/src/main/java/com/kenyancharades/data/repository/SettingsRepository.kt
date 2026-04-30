@@ -1,20 +1,45 @@
 package com.kenyancharades.data.repository
 
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.floatPreferencesKey
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
 interface SettingsRepository {
+    // Tilt
     fun getTiltThreshold(): Flow<Float>
     suspend fun setTiltThreshold(value: Float)
-    fun getTimerDuration(): Int  // default 60
-    suspend fun setTimerDuration(seconds: Int)
-    fun isStealEnabled(): Boolean
-    suspend fun setStealEnabled(enabled: Boolean)
-    fun getStealTimerDuration(): Int  // default 10
-}
 
+    // Timer
+    fun getTimerDuration(): Flow<Int>
+    suspend fun setTimerDuration(seconds: Int)
+
+    // Penalties
+    fun isWrongPenaltyEnabled(): Flow<Boolean>
+    suspend fun setWrongPenaltyEnabled(enabled: Boolean)
+    fun isSkipPenaltyEnabled(): Flow<Boolean>
+    suspend fun setSkipPenaltyEnabled(enabled: Boolean)
+    fun getSkipPenaltySeconds(): Flow<Int>
+    suspend fun setSkipPenaltySeconds(seconds: Int)
+
+    // Steal
+    fun isStealEnabled(): Flow<Boolean>
+    suspend fun setStealEnabled(enabled: Boolean)
+    fun getStealTimerDuration(): Flow<Int>
+    suspend fun setStealTimerDuration(seconds: Int)
+
+    // Audio & Haptics
+    fun isSoundEnabled(): Flow<Boolean>
+    suspend fun setSoundEnabled(enabled: Boolean)
+    fun getSoundVolume(): Flow<Int>  // 0-100
+    suspend fun setSoundVolume(volume: Int)
+    fun isVibrationEnabled(): Flow<Boolean>
+    suspend fun setVibrationEnabled(enabled: Boolean)
+
+    // Display
+    fun getWordFontSize(): Flow<Int>  // sp
+    suspend fun setWordFontSize(size: Int)
+    fun isKeepScreenOn(): Flow<Boolean>
+    suspend fun setKeepScreenOn(enabled: Boolean)
+
+    // Tutorial
+    fun hasCompletedTutorial(): Flow<Boolean>
+    suspend fun setTutorialCompleted(completed: Boolean)
+}

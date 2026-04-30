@@ -1,7 +1,11 @@
 package com.kenyancharades.ui.viewmodels
-import androidx.lifecycle.SavedStateHandle
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import android.content.Context
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
 import com.kenyancharades.data.repository.SettingsRepository
 import com.kenyancharades.data.repository.WordRepository
 import com.kenyancharades.domain.model.Difficulty
@@ -11,32 +15,40 @@ import com.kenyancharades.domain.model.Team
 import com.kenyancharades.domain.model.Word
 import com.kenyancharades.domain.model.WordAttempt
 import com.kenyancharades.domain.model.WordOutcome
-import com.kenyancharades.domain.repository.TeamRepository
 import com.kenyancharades.utils.TiltDetector
 import com.kenyancharades.utils.TiltGesture
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-
 @HiltViewModel
 class RoundViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val wordRepository: WordRepository,
-    private val tiltDetector: TiltDetector,
-    private val settingsRepository: SettingsRepository,
-    private val savedStateHandle: SavedStateHandle
+    val tiltDetector: TiltDetector,
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
     private val _roundState = MutableStateFlow<RoundState>(RoundState.Idle)
     val roundState: StateFlow<RoundState> = _roundState.asStateFlow()
+
+    private val _navigationEvent = MutableSharedFlow<String>()
+    val navigationEvent: SharedFlow<String> = _navigationEvent.asSharedFlow()
+
+    // Round result to be read after round ends
+    private val _roundResult = MutableStateFlow<RoundResult?>(null)
+    val roundResult: StateFlow<RoundResult?> = _roundResult.asStateFlow()
 
     private var currentTeam: Team? = null
     private var category: String? = null
@@ -54,6 +66,29 @@ class RoundViewModel @Inject constructor(
 
     private var timerJob: Job? = null
     private var timeLeft = 0
+    private var totalDuration = 0
+    private var stealEarnedThisRound = false
+
+    private val timerDuration = settingsRepository.getTimerDuration()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 60)
+    private val skipPenaltyEnabled = settingsRepository.isSkipPenaltyEnabled()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    private val skipPenaltySeconds = settingsRepository.getSkipPenaltySeconds()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 5)
+    private val stealEnabled = settingsRepository.isStealEnabled()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+    private val stealTimerDuration = settingsRepository.getStealTimerDuration()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 10)
+    private val vibrationEnabled = settingsRepository.isVibrationEnabled()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    init {
+        tiltDetector.setScope(viewModelScope)
+    }
+
+    fun setCurrentTeam(team: Team) {
+        this.currentTeam = team
+    }
 
     fun startRound(team: Team, category: String, difficulty: Difficulty) {
         this.currentTeam = team
@@ -61,21 +96,24 @@ class RoundViewModel @Inject constructor(
         this.difficulty = difficulty
         _roundState.value = RoundState.PreRound
 
-        // Load words asynchronously
         viewModelScope.launch {
             wordQueue = wordRepository.getRandomWords(category, difficulty, 30).toMutableList()
             currentWordIndex = 0
             resetCounters()
-            // After pre-round delay (3 seconds), start active round
             delay(3000)
             startActiveRound()
         }
     }
 
     private fun startActiveRound() {
-        timeLeft = settingsRepository.getTimerDuration() // default 60
+        if (wordQueue.isEmpty()) {
+            endRoundNormally()
+            return
+        }
+        totalDuration = timerDuration.value
+        timeLeft = totalDuration
         _roundState.value = RoundState.Active(
-            currentWord = wordQueue[currentWordIndex],
+            currentWord = wordQueue.getOrElse(currentWordIndex) { wordQueue.last() },
             timeLeft = timeLeft,
             correctCount = correctCount,
             wrongCount = wrongCount,
@@ -115,7 +153,7 @@ class RoundViewModel @Inject constructor(
         }
     }
 
-    private fun handleGesture(gesture: TiltGesture) {
+    fun handleGesture(gesture: TiltGesture) {
         val state = _roundState.value
         if (state !is RoundState.Active) return
 
@@ -126,10 +164,10 @@ class RoundViewModel @Inject constructor(
             is TiltGesture.NearHitCombo -> handleNearHit()
             else -> return
         }
+        vibrate()
 
-        // Update UI with new word or counters
         val newState = (_roundState.value as RoundState.Active).copy(
-            currentWord = wordQueue[currentWordIndex],
+            currentWord = wordQueue.getOrElse(currentWordIndex) { wordQueue.last() },
             correctCount = correctCount,
             wrongCount = wrongCount,
             skippedCount = skippedCount,
@@ -141,8 +179,8 @@ class RoundViewModel @Inject constructor(
         _roundState.value = newState
     }
 
-    private fun handleCorrect() {
-        val word = wordQueue[currentWordIndex]
+    fun handleCorrect() {
+        val word = wordQueue.getOrNull(currentWordIndex) ?: return
         wordsAttempted.add(WordAttempt(word.text, WordOutcome.CORRECT))
         viewModelScope.launch {
             wordRepository.recordWordOutcome(word.id, true)
@@ -154,8 +192,8 @@ class RoundViewModel @Inject constructor(
         moveToNextWord()
     }
 
-    private fun handleWrong() {
-        val word = wordQueue[currentWordIndex]
+    fun handleWrong() {
+        val word = wordQueue.getOrNull(currentWordIndex) ?: return
         wordsAttempted.add(WordAttempt(word.text, WordOutcome.WRONG))
         viewModelScope.launch {
             wordRepository.recordWordOutcome(word.id, false)
@@ -165,29 +203,31 @@ class RoundViewModel @Inject constructor(
         moveToNextWord()
     }
 
-    private fun handleSkip() {
-        val word = wordQueue[currentWordIndex]
+    fun handleSkip() {
+        val word = wordQueue.getOrNull(currentWordIndex) ?: return
         wordsAttempted.add(WordAttempt(word.text, WordOutcome.SKIPPED))
         viewModelScope.launch {
             wordRepository.recordWordOutcome(word.id, false)
         }
         skippedCount++
         currentStreak = 0
+        if (skipPenaltyEnabled.value) {
+            timeLeft = (timeLeft - skipPenaltySeconds.value).coerceAtLeast(0)
+            if (timeLeft == 0) endRoundDueToTimeout()
+        }
         moveToNextWord()
     }
 
-    private fun handleNearHit() {
-        val word = wordQueue[currentWordIndex]
+    fun handleNearHit() {
+        val word = wordQueue.getOrNull(currentWordIndex) ?: return
         wordsAttempted.add(WordAttempt(word.text, WordOutcome.NEAR_HIT))
         nearHitCount++
-        // No score change, streak unaffected
         moveToNextWord()
     }
 
     private fun moveToNextWord() {
         currentWordIndex++
         if (currentWordIndex >= wordQueue.size) {
-            // Ran out of words – end round early
             endRoundNormally()
         }
     }
@@ -206,34 +246,30 @@ class RoundViewModel @Inject constructor(
             wordsAttempted = wordsAttempted.toList()
         )
         _roundState.value = RoundState.Ended(summary)
+        _roundResult.value = RoundResult(
+            summary = summary,
+            team = currentTeam,
+            duration = totalDuration - timeLeft,
+            stealEarned = stealEarnedThisRound
+        )
     }
 
     private fun endRoundDueToTimeout() {
         tiltDetector.stopListening()
-        // If steal mechanic enabled, transition to steal opportunity
-        if (settingsRepository.isStealEnabled()) {
-            // Show steal prompt – will be handled in UI
+        if (stealEnabled.value) {
             _roundState.value = RoundState.StealOpportunity(
-                stealingTeam = getNextTeam(), // need matchViewModel to provide next team
-                lastWord = wordQueue[currentWordIndex],
-                timeLeft = settingsRepository.getStealTimerDuration()
+                stealingTeam = Team("", "Opponent", 0),
+                lastWord = wordQueue.getOrNull(currentWordIndex) ?: Word(text = "", category = "", pack = "", difficulty = Difficulty.EASY, wordCount = 0),
+                timeLeft = stealTimerDuration.value
             )
         } else {
             endRoundNormally()
         }
     }
 
-    private fun getNextTeam(): Team {
-        // This should be passed from MatchViewModel – we'll handle via navigation arguments
-        return Team("", "Opponent", 0)
-    }
-
     fun confirmSteal(correct: Boolean) {
-        if (correct) {
-            // Award point to stealing team
-            pointsThisRound++
-            // Update summary accordingly
-        }
+        stealEarnedThisRound = correct
+        if (correct) pointsThisRound++
         endRoundNormally()
     }
 
@@ -251,7 +287,27 @@ class RoundViewModel @Inject constructor(
         currentStreak = 0
         longestStreak = 0
         pointsThisRound = 0
+        stealEarnedThisRound = false
         wordsAttempted.clear()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun vibrate() {
+        if (!vibrationEnabled.value) return
+        val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            vibrator.vibrate(VibrationEffect.createOneShot(50, VibrationEffect.DEFAULT_AMPLITUDE))
+        } else {
+            vibrator.vibrate(50)
+        }
+    }
+
+    fun resetRound() {
+        timerJob?.cancel()
+        tiltDetector.stopListening()
+        resetCounters()
+        _roundState.value = RoundState.Idle
+        _roundResult.value = null
     }
 
     override fun onCleared() {
@@ -260,3 +316,10 @@ class RoundViewModel @Inject constructor(
         tiltDetector.stopListening()
     }
 }
+
+data class RoundResult(
+    val summary: RoundSummary,
+    val team: Team?,
+    val duration: Int,
+    val stealEarned: Boolean
+)

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Signal Guide - Kenyan Charades</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e2e3e1",
+                        "secondary-fixed": "#9df6b9",
+                        "secondary-container": "#006a3b",
+                        "surface-container": "#1e201f",
+                        "on-error": "#690005",
+                        "surface": "#121413",
+                        "on-primary-container": "#ffcbc3",
+                        "tertiary-container": "#825400",
+                        "surface-container-highest": "#333534",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#ffdad4",
+                        "surface-variant": "#333534",
+                        "surface-dim": "#121413",
+                        "primary-container": "#bf0000",
+                        "tertiary": "#ffb955",
+                        "secondary-fixed-dim": "#81d99f",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#81d99f",
+                        "primary": "#ffb4a8",
+                        "background": "#121413",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-container-low": "#1a1c1b",
+                        "surface-container-high": "#282a29",
+                        "surface-tint": "#ffb4a8",
+                        "outline": "#ad8882",
+                        "surface-container-lowest": "#0c0f0e",
+                        "on-secondary": "#00391d",
+                        "inverse-primary": "#c00201",
+                        "inverse-on-surface": "#2f3130",
+                        "on-secondary-container": "#8fe7ac",
+                        "tertiary-fixed": "#ffddb4",
+                        "on-tertiary-container": "#ffcf92",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "inverse-surface": "#e2e3e1",
+                        "on-secondary-fixed-variant": "#00522d",
+                        "surface-bright": "#383a38",
+                        "on-tertiary": "#452b00",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#e7bdb6",
+                        "on-primary-fixed": "#410000",
+                        "on-surface": "#e2e3e1",
+                        "on-secondary-fixed": "#00210f",
+                        "outline-variant": "#5d3f3b",
+                        "on-primary": "#690000",
+                        "on-primary-fixed-variant": "#930000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "0.5rem",
+                        "gutter": "1rem",
+                        "xs": "0.25rem",
+                        "lg": "1.5rem",
+                        "md": "1rem",
+                        "xl": "2.5rem",
+                        "safe-area": "1.25rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "mono-score": ["Space Grotesk"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Epilogue"],
+                        "headline-lg": ["Epilogue"],
+                        "word-display": ["Epilogue"],
+                        "mono-timer": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "mono-score": ["20px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "word-display": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "mono-timer": ["48px", { "lineHeight": "48px", "fontWeight": "700" }],
+                        "label-caps": ["14px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-[#111111] dark:bg-[#111111] docked full-width top-0 border-b border-[#1C1917] shadow-sm flex justify-between items-center w-full px-6 py-4 sticky z-40">
+<button class="text-white hover:opacity-80 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h1 class="font-epilogue font-black tracking-tighter uppercase text-xl text-[#BF0000]">SIGNAL GUIDE</h1>
+<div class="w-6"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-2xl mx-auto px-gutter py-xl pb-32">
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-background mb-sm">Master the Signals</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Use these universal gestures to help your team guess the right answer faster.</p>
+</div>
+<div class="grid grid-cols-1 gap-md">
+<!-- Signal Card 1 -->
+<div class="bg-surface-container rounded-xl p-md shadow-[0_4px_6px_rgba(0,0,0,0.4)] border border-surface-variant flex items-start gap-md active:scale-[0.98] transition-transform duration-200">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 border border-surface-container-highest">
+<span class="text-[32px]">✌️</span>
+</div>
+<div class="flex-1 pt-xs">
+<h3 class="font-headline-md text-headline-md text-on-background leading-tight mb-1">Number of Words</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Hold up fingers to indicate how many words are in the answer.</p>
+</div>
+</div>
+<!-- Signal Card 2 -->
+<div class="bg-surface-container rounded-xl p-md shadow-[0_4px_6px_rgba(0,0,0,0.4)] border border-surface-variant flex items-start gap-md active:scale-[0.98] transition-transform duration-200">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 border border-surface-container-highest">
+<span class="text-[32px]">📏</span>
+</div>
+<div class="flex-1 pt-xs">
+<h3 class="font-headline-md text-headline-md text-on-background leading-tight mb-1">Longer Word</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Stretch hands apart like pulling a rubber band to signal "make it longer."</p>
+</div>
+</div>
+<!-- Signal Card 3 -->
+<div class="bg-surface-container rounded-xl p-md shadow-[0_4px_6px_rgba(0,0,0,0.4)] border border-surface-variant flex items-start gap-md active:scale-[0.98] transition-transform duration-200">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 border border-surface-container-highest">
+<span class="text-[32px]">🤏</span>
+</div>
+<div class="flex-1 pt-xs">
+<h3 class="font-headline-md text-headline-md text-on-background leading-tight mb-1">Shorter Word</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Bring thumb and index finger close together to signal "shorter version."</p>
+</div>
+</div>
+<!-- Signal Card 4 -->
+<div class="bg-surface-container rounded-xl p-md shadow-[0_4px_6px_rgba(0,0,0,0.4)] border border-surface-variant flex items-start gap-md active:scale-[0.98] transition-transform duration-200">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 border border-surface-container-highest">
+<span class="text-[32px]">👂</span>
+</div>
+<div class="flex-1 pt-xs">
+<h3 class="font-headline-md text-headline-md text-on-background leading-tight mb-1">Sounds Like</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Tug your earlobe to indicate the word sounds like what you are acting out.</p>
+</div>
+</div>
+<!-- Signal Card 5 -->
+<div class="bg-surface-container rounded-xl p-md shadow-[0_4px_6px_rgba(0,0,0,0.4)] border border-surface-variant flex items-start gap-md active:scale-[0.98] transition-transform duration-200">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 border border-surface-container-highest">
+<span class="text-[32px]">🔄</span>
+</div>
+<div class="flex-1 pt-xs">
+<h3 class="font-headline-md text-headline-md text-on-background leading-tight mb-1">Keep Going</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Roll your hands in a circular motion to say "you are close, keep guessing!"</p>
+</div>
+</div>
+<!-- Signal Card 6 -->
+<div class="bg-surface-container rounded-xl p-md shadow-[0_4px_6px_rgba(0,0,0,0.4)] border border-surface-variant flex items-start gap-md active:scale-[0.98] transition-transform duration-200">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 border border-surface-container-highest">
+<span class="text-[32px]">🎬</span>
+</div>
+<div class="flex-1 pt-xs">
+<h3 class="font-headline-md text-headline-md text-on-background leading-tight mb-1">Movie / Film</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Pretend to crank an old-fashioned movie camera.</p>
+</div>
+</div>
+<!-- Signal Card 7 -->
+<div class="bg-surface-container rounded-xl p-md shadow-[0_4px_6px_rgba(0,0,0,0.4)] border border-surface-variant flex items-start gap-md active:scale-[0.98] transition-transform duration-200">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 border border-surface-container-highest">
+<span class="text-[32px]">🎵</span>
+</div>
+<div class="flex-1 pt-xs">
+<h3 class="font-headline-md text-headline-md text-on-background leading-tight mb-1">Song / Music</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Pretend to sing into a microphone or play a guitar.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Navigation Suppressed: Task-Focused / Tutorial Screen implies temporary departure -->
+</body></html>

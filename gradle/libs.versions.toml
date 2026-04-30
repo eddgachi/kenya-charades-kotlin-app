@@ -11,9 +11,9 @@ composeBom = "2025.02.00"
 navigationCompose = "2.8.1"
 lifecycleCompose = "2.8.6"
 coroutines = "1.8.1"
-hilt = "2.52"
+hilt = "2.53.1"
 hiltNavigationCompose = "1.2.0"
-room = "2.6.1"
+room = "2.7.0"
 datastore = "1.1.1"
 
 [libraries]

@@ -28,12 +28,14 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.kenyancharades.domain.model.Difficulty
 import com.kenyancharades.domain.model.Team
 import com.kenyancharades.ui.theme.DarkSurface
 import com.kenyancharades.ui.theme.KenyaGreen
@@ -44,10 +46,12 @@ import com.kenyancharades.ui.viewmodels.MatchViewModel
 @Composable
 fun MatchDashboardScreen(
     navController: NavController,
+    difficulty: String = "MEDIUM",
     viewModel: MatchViewModel = hiltViewModel()
 ) {
     val teams by viewModel.teams.collectAsState()
     val currentTeam by viewModel.currentTeam.collectAsState()
+    val selectedDifficulty = remember { Difficulty.valueOf(difficulty) }
 
     Scaffold(topBar = { KenyanCharadesTopBar() }) { padding ->
         Column(
@@ -85,7 +89,7 @@ fun MatchDashboardScreen(
 
             // Action buttons
             Button(
-                onClick = { /* TODO: navigate to category selection then round game */ },
+                onClick = { navController.navigate("category_select") },
                 colors = ButtonDefaults.buttonColors(containerColor = KenyaRed),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -93,7 +97,7 @@ fun MatchDashboardScreen(
             }
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { /* edit teams */ }, modifier = Modifier.weight(1f)) {
+                OutlinedButton(onClick = { navController.navigate("team_setup") }, modifier = Modifier.weight(1f)) {
                     Text("EDIT TEAMS")
                 }
                 OutlinedButton(onClick = { navController.navigate("settings") }, modifier = Modifier.weight(1f)) {

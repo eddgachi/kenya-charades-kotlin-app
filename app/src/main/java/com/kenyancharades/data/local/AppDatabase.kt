@@ -13,7 +13,7 @@ import com.kenyancharades.domain.model.Difficulty
 
 @Database(
     entities = [WordEntity::class, MatchEntity::class, RoundEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
